@@ -11,7 +11,7 @@ Personal portfolio site for Margaretta Ruth Verawati Simanjuntak (Technical Writ
 
 ## Getting Started
 
-Requirements: Node v20.9.0 and [pnpm](https://pnpm.io/). The pnpm version is pinned in `package.json` (`packageManager`), so `corepack enable` picks the right one.
+Requirements: Node 24.x (pinned in `package.json` `engines`, also used by Vercel) and [pnpm](https://pnpm.io/). The pnpm version is pinned in `package.json` (`packageManager`), so `corepack enable` picks the right one.
 
 ```sh
 pnpm install
