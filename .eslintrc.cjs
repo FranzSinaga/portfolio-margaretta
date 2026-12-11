@@ -71,6 +71,10 @@ module.exports = {
         "plugin:import/recommended",
         "plugin:import/typescript",
       ],
+      rules: {
+        // TypeScript already checks props; this rule can't read forwardRef/Radix prop types.
+        "react/prop-types": "off",
+      },
     },
 
     // Node
