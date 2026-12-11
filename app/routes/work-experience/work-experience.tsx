@@ -30,13 +30,13 @@ export const WorkExperienceComponents = () => {
 
   if (isLoading || isValidating)
     return (
-      <div className="py-18 flex w-full items-center justify-center">
+      <div className="flex w-full items-center justify-center py-18">
         <p>Loading...</p>
       </div>
     );
   if (error || !wo)
     return (
-      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-sm">
+      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-xs">
         <div className="flex items-center gap-x-2">
           <Info size={18} />
           <p className="font-mono">Something wrong unexpected</p>
@@ -51,7 +51,7 @@ export const WorkExperienceComponents = () => {
     <>
       {wo.map((e, idx) => (
         <BlurFade key={idx} delay={0.25 + idx * 0.05} inView>
-          <div className="relative flex flex-col gap-x-8 rounded-2xl border bg-[#F8F7F4] px-4 py-6 shadow-sm transition-all duration-300 hover:drop-shadow-2xl md:flex-row xl:w-full">
+          <div className="relative flex flex-col gap-x-8 rounded-2xl border bg-[#F8F7F4] px-4 py-6 shadow-xs transition-all duration-300 hover:drop-shadow-2xl md:flex-row xl:w-full">
             <BlurFade inView delay={0.25}>
               <div className="flex w-[200px] lg:justify-end">
                 {e.image ? (
@@ -61,7 +61,7 @@ export const WorkExperienceComponents = () => {
                     className="h-20 rounded-md border"
                   />
                 ) : (
-                  <div className="flex h-20 w-20 items-center justify-center rounded-md border border-black bg-transparent shadow md:col-span-1">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-md border border-black bg-transparent shadow-sm md:col-span-1">
                     <LuBuilding2 className="text-slate-900" size={30} />
                   </div>
                 )}

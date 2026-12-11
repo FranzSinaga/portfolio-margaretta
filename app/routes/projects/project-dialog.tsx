@@ -21,13 +21,13 @@ export const ProjectDialog = ({ open, setOpen, data }: ProjectDialogProps) => {
         <DialogTitle className="mb-2 text-2xl font-bold underline">
           {data && data.projectName}
         </DialogTitle>
-        <div className="max-h-[80dvh] space-y-2 overflow-auto scrollbar-thin">
+        <div className="scrollbar-thin max-h-[80dvh] space-y-2 overflow-auto">
           {data && (
             <div className="mb-8">
               <img
                 src={`${CMS_API_BASE_URL}${data.image?.url}`}
                 alt={String(data.image?.alt)}
-                className="aspect-[8/3] w-full rounded object-cover object-top drop-shadow-lg"
+                className="aspect-[8/3] w-full rounded-sm object-cover object-top drop-shadow-lg"
               />
               <DialogDescription className="space-y-4 text-gray-800">
                 <RichTextUI data={data.detail!} />

@@ -1,13 +1,14 @@
 import { MicroBlog1, MicroBlog2, MicroBlog3 } from "~/components/micro-blog";
 import seemore from "~/assets/blog-3/1.png";
 import { FaMedium } from "react-icons/fa";
-import { Linkedin, Mail, MoveRight } from "lucide-react";
-import { MetaFunction } from "@remix-run/node";
+import { Mail, MoveRight } from "lucide-react";
+import { LuLinkedin } from "react-icons/lu";
+import type { MetaFunction } from "react-router";
 
 const socials = [
   {
     href: "https://www.linkedin.com/in/margaretta-r-v-simanjuntak-18261115b/",
-    icon: <Linkedin size={50} className="text-white" />,
+    icon: <LuLinkedin size={50} className="text-white" />,
   },
   {
     href: "mailto:margaretharuth5@gmail.com",
@@ -28,7 +29,7 @@ export default function Socials() {
     <div className="space-y-3 md:mx-5">
       <div className="mt-5 space-y-3">
         <p className="font-serif text-2xl font-semibold">Youtube</p>
-        <div className="mb-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <iframe
               width="100%"
@@ -69,7 +70,7 @@ export default function Socials() {
             <a
               href="https://www.youtube.com/@margarettaruth6004"
               target="_blank"
-              className="flex gap-x-4 rounded-full border-2 border-white bg-gradient-to-r from-fuchsia-600 to-purple-600 p-2 px-12 font-semibold text-white hover:bg-purple-800"
+              className="flex gap-x-4 rounded-full border-2 border-white bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-2 px-12 font-semibold text-white hover:bg-purple-800"
               rel="noreferrer"
             >
               Lainnya <MoveRight />
@@ -78,7 +79,7 @@ export default function Socials() {
           {/* <a
             href="https://www.youtube.com/@margarettaruth6004"
             target="_blank"
-            className="to-purple-6000 flex gap-x-4 rounded-full border-2 border-white bg-gradient-to-r from-fuchsia-600 to-purple-600 p-2 px-12 font-semibold text-white hover:bg-purple-800 md:hidden"
+            className="to-purple-6000 flex gap-x-4 rounded-full border-2 border-white bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-2 px-12 font-semibold text-white hover:bg-purple-800 md:hidden"
             rel="noreferrer"
           >
             See More <MoveRight />
@@ -88,21 +89,21 @@ export default function Socials() {
 
       <div className="space-y-3">
         <p className="font-serif text-2xl font-semibold">Instagram</p>
-        <div className="mb-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           <MicroBlog1 />
           <MicroBlog2 />
           <MicroBlog3 />
 
           <div className="relative">
-            <img src={seemore} alt="see more" className="rounded-lg blur-sm" />
+            <img src={seemore} alt="see more" className="rounded-lg blur-xs" />
             <div
-              className="absolute left-[50%] top-[50%] items-center justify-center"
+              className="absolute top-[50%] left-[50%] items-center justify-center"
               style={{ transform: "translate(-50%, -50%)" }}
             >
               <a
                 href="https://www.instagram.com/jaditaubareng/"
                 target="_blank"
-                className="flex gap-x-4 whitespace-nowrap rounded-full border-2 border-white bg-gradient-to-r from-fuchsia-600 to-purple-600 p-2 px-12 text-sm font-semibold text-white hover:bg-purple-800"
+                className="flex gap-x-4 rounded-full border-2 border-white bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-2 px-12 text-sm font-semibold whitespace-nowrap text-white hover:bg-purple-800"
                 rel="noreferrer"
               >
                 Lainnya <MoveRight />
@@ -111,13 +112,13 @@ export default function Socials() {
           </div>
         </div>
 
-        <div className="mt-5 space-y-3">
+        <div className="space-y-3">
           <p className="font-serif text-2xl font-semibold">Others</p>
-          <div className="mb-10 flex gap-x-3">
+          <div className="flex gap-x-3">
             {socials.map((e, key) => (
               <div
                 key={key}
-                className="flex items-center justify-center rounded-lg bg-gradient-to-r from-fuchsia-600 to-purple-600 p-3"
+                className="flex items-center justify-center rounded-lg bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-3"
               >
                 <a href={e.href} target="_blank" rel="noreferrer">
                   {e.icon}

@@ -1,5 +1,5 @@
 import { LottiePlayer } from "~/components/LottiePlayer";
-import type { MetaFunction } from "@remix-run/node";
+import type { MetaFunction } from "react-router";
 import lottie from "~/assets/Homepage.json";
 import BlurFade from "~/components/magicui/blur-fade";
 
@@ -35,7 +35,7 @@ export default function Education() {
               {education.map((e, key) => (
                 <li className="ms-5" key={key}>
                   <div className="absolute -start-[6.7px] mt-1.5 h-3 w-3 rounded-full border border-purple-900 bg-purple-700"></div>
-                  <time className="mb-1 text-sm font-normal italic leading-none text-gray-900">
+                  <time className="mb-1 text-sm leading-none font-normal text-gray-900 italic">
                     {e.periode}
                   </time>
                   <h3 className="text-xl font-semibold text-gray-900">

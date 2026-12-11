@@ -192,7 +192,7 @@ const CodeBlockComponents = ({
   };
 
   return (
-    <div className="rounded border p-2">
+    <div className="rounded-sm border p-2">
       <div className="flex items-center justify-between">
         <p className="text-xs">{name}</p>
         <Button onClick={handleCopy} size="sm" variant={"ghost"}>
@@ -252,7 +252,7 @@ const formatText = ({ format, text, isLink, linkFields }: formatTextParam) => {
 
   if (isCode)
     return (
-      <code className="rounded bg-slate-700 p-0.5" key={text + format}>
+      <code className="rounded-sm bg-slate-700 p-0.5" key={text + format}>
         {text}{" "}
       </code>
     );

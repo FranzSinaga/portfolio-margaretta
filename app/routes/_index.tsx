@@ -1,4 +1,4 @@
-import type { MetaFunction } from "@remix-run/node";
+import type { MetaFunction } from "react-router";
 import { LottiePlayer } from "~/components/LottiePlayer";
 
 import lottie from "~/assets/Education.json";
@@ -25,7 +25,7 @@ export default function Index() {
             <p className="font-serif">Hai, perkenalkan saya</p>
           </BlurFade>
           <BlurFade delay={0.4} inView>
-            <p className="font-serif text-3xl font-extrabold leading-tight md:text-4xl">
+            <p className="font-serif text-3xl leading-tight font-extrabold md:text-4xl md:leading-10">
               Margaretta Ruth Verawati Simanjuntak
             </p>
           </BlurFade>

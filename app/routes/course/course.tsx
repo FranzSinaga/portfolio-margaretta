@@ -28,13 +28,13 @@ export const CourseComponents = () => {
 
   if (isLoading || isValidating)
     return (
-      <div className="py-18 flex w-full items-center justify-center">
+      <div className="flex w-full items-center justify-center py-18">
         <p>Loading...</p>
       </div>
     );
   if (error || !course)
     return (
-      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-sm">
+      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-xs">
         <div className="flex items-center gap-x-2">
           <Info size={18} />
           <p className="font-mono">Something wrong unexpected</p>
@@ -67,7 +67,7 @@ export const CourseComponents = () => {
                       <p className="font-serif text-xl font-bold">
                         {e.courseName}
                       </p>
-                      <p className="text-xs font-normal leading-tight text-gray-700">
+                      <p className="text-xs leading-tight font-normal text-gray-700">
                         {e.courseType}
                         <br />
                         <span className="text-xs italic">{e.periode}</span>

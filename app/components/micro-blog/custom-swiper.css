@@ -37,14 +37,13 @@
   background: #ffffff;
 }
 
-.swiper-button-prev:after,
-.swiper-button-next:after {
-  font-family: swiper-icons;
-  font-size: 30px;
-  font-weight: bolder;
+/* Swiper 12+ draws the arrows as an SVG that uses the button's color. */
+.swiper-button-prev,
+.swiper-button-next {
   color: white;
-  text-transform: none !important;
-  letter-spacing: 0;
-  font-variant: initial;
-  line-height: 1;
+}
+
+.swiper-button-prev svg,
+.swiper-button-next svg {
+  height: 30px;
 }

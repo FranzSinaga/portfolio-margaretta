@@ -36,13 +36,13 @@ export default function Projects() {
 
   if (isLoading || isValidating)
     return (
-      <div className="py-18 flex w-full items-center justify-center">
+      <div className="flex w-full items-center justify-center py-18">
         <p>Loading...</p>
       </div>
     );
   if (error || !project)
     return (
-      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-sm">
+      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-xs">
         <div className="flex items-center gap-x-2">
           <Info size={18} />
           <p className="font-mono">Something wrong unexpected</p>
@@ -143,7 +143,7 @@ const ProjectCard = ({ data, isMobile }: CardType) => {
           src={`${CMS_API_BASE_URL}${data.image?.url}`}
           alt={String(data.image?.alt)}
           className={cn(
-            "mb-2 rounded object-cover object-top",
+            "mb-2 rounded-sm object-cover object-top",
             isMobile ? "" : "aspect-video",
           )}
         />
@@ -158,7 +158,7 @@ const ProjectCard = ({ data, isMobile }: CardType) => {
             data.tags.map((e, key) => (
               <span
                 key={key}
-                className="flex items-center rounded-full border border-gray-700 bg-blue-300 px-2 py-0.5 text-xs shadow-sm"
+                className="flex items-center rounded-full border border-gray-700 bg-blue-300 px-2 py-0.5 text-xs shadow-xs"
               >
                 {e}
               </span>
