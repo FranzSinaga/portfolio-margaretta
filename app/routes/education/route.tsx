@@ -1,4 +1,4 @@
-import { Player } from "@lottiefiles/react-lottie-player";
+import { LottiePlayer } from "~/components/LottiePlayer";
 import type { MetaFunction } from "@remix-run/node";
 import lottie from "~/assets/Homepage.json";
 import BlurFade from "~/components/magicui/blur-fade";
@@ -26,7 +26,7 @@ export default function Education() {
       <div className="flex max-w-[1100px] items-center gap-x-6">
         <BlurFade delay={0.2} inView>
           <div className="hidden w-[30dvw] pb-5 md:block">
-            <Player src={lottie} autoplay loop speed={1} />
+            <LottiePlayer src={lottie} autoplay loop speed={1} />
           </div>
         </BlurFade>
         <BlurFade delay={0.4} inView>

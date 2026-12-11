@@ -1,5 +1,5 @@
 import type { MetaFunction } from "@remix-run/node";
-import { Player } from "@lottiefiles/react-lottie-player";
+import { LottiePlayer } from "~/components/LottiePlayer";
 
 import lottie from "~/assets/Education.json";
 import PulsatingButton from "~/components/magicui/pulsating-button";
@@ -55,7 +55,7 @@ export default function Index() {
         </div>
         <BlurFade delay={1} inView>
           <div className="hidden w-[30dvw] pb-5 md:block">
-            <Player src={lottie} autoplay loop speed={1} />
+            <LottiePlayer src={lottie} autoplay loop speed={1} />
           </div>
         </BlurFade>
       </div>
