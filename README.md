@@ -1,44 +1,66 @@
-# Web Portfolio
+# Margaretta — Web Portfolio
 
-## Stacks
+Personal portfolio site for Margaretta Ruth Verawati Simanjuntak (Technical Writing & Quality Assurance). The site content is in Indonesian.
 
-- [Remix](https://remix.run/)
-- [Tailwind](https://tailwindcss.com/)
+## Stack
+
+- [Remix](https://remix.run/) v2 on [Vite](https://vitejs.dev/), deployed to [Vercel](https://vercel.com/)
+- [Tailwind CSS](https://tailwindcss.com/) with [shadcn/ui](https://ui.shadcn.com/) (Radix) and [Magic UI](https://magicui.design/) components
+- [SWR](https://swr.vercel.app/) for fetching content from a [Payload](https://payloadcms.com/) CMS
+- TypeScript, ESLint, Prettier
 
 ## Getting Started
 
-- Use Node version v20.9.0 (npm v10.1.0)
+Requirements: Node v20.9.0 and [pnpm](https://pnpm.io/). The pnpm version is pinned in `package.json` (`packageManager`), so `corepack enable` picks the right one.
 
-### Installing
-
-Install package dependencies
-
-```shellscript
-npm install
+```sh
+pnpm install
+pnpm dev
 ```
 
-Run the dev server:
+## Scripts
 
-```shellscript
-npm run dev
+| Command          | What it does                                |
+| ---------------- | ------------------------------------------- |
+| `pnpm dev`       | Start the dev server                        |
+| `pnpm build`     | Build for production                        |
+| `pnpm start`     | Serve the production build (`build/server`) |
+| `pnpm lint`      | Run ESLint                                  |
+| `pnpm typecheck` | Type-check with `tsc`                       |
+
+## Content
+
+| Page                                 | Source                                            |
+| ------------------------------------ | ------------------------------------------------- |
+| Home (`/`), Education (`/education`) | Hardcoded in the route files                      |
+| Work Experience (`/work-experience`) | CMS collection `etta-work-experience`             |
+| Courses & Exploration (`/course`)    | CMS collections `etta-course`, `etta-exploration` |
+| Projects (`/projects`)               | CMS collection `etta-projects`                    |
+| Socials (`/socials`)                 | Hand-built micro-blog components                  |
+
+CMS data is fetched in the browser from `https://cms.franzsinaga.com` (set in `app/lib/const.ts`). Only entries marked `active` are shown.
+
+## Project Structure
+
 ```
+app/
+  root.tsx            # Page shell: background, card layout, navigation
+  routes/<page>/      # One folder per page (route.tsx + local components/types)
+  components/ui/      # shadcn/ui components
+  components/magicui/ # Animation components (BlurFade, etc.)
+  lib/                # CMS base URL, fetcher, cn() helper
+  assets/             # Lottie animations and images
+```
+
+To add a page, create `app/routes/<name>/route.tsx` and add it to the menu in `app/components/menu.tsx`.
+
+Lottie animations must use `LottiePlayer` (`app/components/LottiePlayer.tsx`), which loads the player only in the browser. Importing `@lottiefiles/react-lottie-player` directly breaks server rendering.
 
 ## Deployment
 
-First, build your app for production:
+The site deploys to Vercel through the Remix Vercel preset in `vite.config.ts`. To build and run it yourself:
 
 ```sh
-npm run build
+pnpm build
+pnpm start
 ```
-
-Then run the app in production mode:
-
-```sh
-npm start
-```
-
-Now you'll need to pick a host to deploy it to.
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever css framework you prefer. See the [Vite docs on css](https://vitejs.dev/guide/features.html#css) for more information.
