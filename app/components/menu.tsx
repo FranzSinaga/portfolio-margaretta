@@ -1,4 +1,5 @@
-import { NavLink } from "react-router";
+import { useState } from "react";
+import { Link, NavLink } from "react-router";
 import {
   Sheet,
   SheetContent,
@@ -6,7 +7,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "./ui/sheet";
-import { MenuIcon } from "lucide-react";
+import { Mail, MenuIcon } from "lucide-react";
+import { cn } from "~/lib/utils";
 
 const menu = [
   { name: "Beranda", href: "/" },
@@ -17,31 +19,61 @@ const menu = [
   { name: "Media Sosial", href: "/socials" },
 ];
 
+const itemClass = (isActive: boolean) =>
+  cn(
+    "inline-flex min-h-11 items-center rounded-xl border-2 font-serif",
+    isActive
+      ? "border-ink bg-peach font-semibold text-ink shadow-[2px_2px_0_var(--color-ink)]"
+      : "border-transparent font-normal text-stone-700 hover:bg-peach/60",
+  );
+
 export const Menu = () => {
   return (
-    <>
-      <div className="hidden lg:block">
-        <DesktopMenu />
+    <header className="relative flex flex-none items-center justify-between gap-x-5 gap-y-3 border-b-2 border-ink bg-white px-4 py-3 lg:px-7 lg:py-3.5">
+      <Link
+        to="/"
+        aria-label="Margaretta, ke Beranda"
+        className="inline-flex min-h-11 items-center gap-2.5 text-ink"
+      >
+        <span
+          aria-hidden="true"
+          className="inline-flex size-10 -rotate-4 items-center justify-center rounded-xl border-2 border-ink bg-rose-300 font-serif text-[17px] font-bold shadow-[2px_2px_0_var(--color-ink)]"
+        >
+          MR
+        </span>
+        <span className="font-serif text-xl font-semibold tracking-tight">
+          Margaretta<span className="text-brand">.</span>
+        </span>
+      </Link>
+
+      <DesktopMenu />
+
+      <div className="flex items-center gap-2">
+        <a
+          href="mailto:margaretharuth5@gmail.com"
+          className="hidden min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-brand px-[18px] font-serif text-base font-semibold text-white shadow-[2px_2px_0_var(--color-ink)] hover:bg-brand-deep sm:inline-flex"
+        >
+          <Mail size={16} aria-hidden="true" />
+          Hubungi
+        </a>
+        <div className="xl:hidden">
+          <MobileMenu />
+        </div>
       </div>
-      <div className="flex w-full items-center justify-end lg:hidden">
-        <MobileMenu />
-      </div>
-    </>
+    </header>
   );
 };
 
 export const DesktopMenu = () => {
   return (
-    <nav className="hidden w-full justify-center lg:flex">
-      <ul className="flex gap-x-3 rounded-full border-2 px-6 py-3">
+    <nav aria-label="Menu utama" className="hidden xl:block">
+      <ul className="flex gap-1">
         {menu.map((e) => (
-          <li key={e.name} className="cursor-pointer font-serif font-light">
+          <li key={e.name}>
             <NavLink
               to={e.href}
               className={({ isActive }) =>
-                isActive
-                  ? "border-b-2 border-black px-2 py-1 font-serif font-bold text-gray-800"
-                  : "rounded-full px-2 py-1 font-serif font-light text-gray-800 hover:bg-gray-200"
+                cn(itemClass(isActive), "px-3 text-[15px] 2xl:px-4 2xl:text-base")
               }
             >
               {e.name}
@@ -54,42 +86,49 @@ export const DesktopMenu = () => {
 };
 
 export const MobileMenu = () => {
+  // Controlled, because SheetClose asChild would flatten NavLink's className function.
+  const [open, setOpen] = useState(false);
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button className="">
-          <MenuIcon />
+        <button
+          type="button"
+          aria-label="Buka menu"
+          className="inline-flex size-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink hover:bg-peach"
+        >
+          <MenuIcon size={20} />
         </button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent className="border-l-2 border-ink bg-paper">
         <SheetHeader>
-          <SheetTitle className="font-serif">Margaretta</SheetTitle>
-          {/* <SheetDescription>
-            Make changes to your profile here. Click save when you're done.
-          </SheetDescription> */}
+          <SheetTitle className="text-left font-serif text-2xl font-semibold text-ink">
+            Margaretta<span className="text-brand">.</span>
+          </SheetTitle>
         </SheetHeader>
-        <nav className="mt-8">
-          <ul className="flex flex-col gap-y-4">
+        <nav aria-label="Menu utama" className="mt-8">
+          <ul className="flex flex-col gap-2">
             {menu.map((e) => (
-              // <li
-              //   key={e.name}
-              //   className="w-full bg-red-200 rounded-full cursor-pointer font-serif font-light"
-              // >
-              <NavLink
-                key={e.name}
-                to={e.href}
-                className={({ isActive }) =>
-                  isActive
-                    ? "rounded-full bg-rose-300 px-5 py-1 font-serif text-gray-800"
-                    : "rounded-full px-5 py-1 font-serif font-light text-gray-800 hover:bg-gray-200"
-                }
-              >
-                {e.name}
-              </NavLink>
-              // </li>
+              <li key={e.name}>
+                <NavLink
+                  to={e.href}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    cn(itemClass(isActive), "w-full px-4 text-base")
+                  }
+                >
+                  {e.name}
+                </NavLink>
+              </li>
             ))}
           </ul>
         </nav>
+        <a
+          href="mailto:margaretharuth5@gmail.com"
+          className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-brand px-5 font-serif text-base font-semibold text-white shadow-[2px_2px_0_var(--color-ink)]"
+        >
+          <Mail size={16} aria-hidden="true" />
+          Hubungi saya
+        </a>
       </SheetContent>
     </Sheet>
   );

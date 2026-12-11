@@ -2,7 +2,7 @@ import { WorkExperienceComponents } from "./work-experience";
 
 export default function WorkExperience() {
   return (
-    <div className="m-3 max-w-[1200px] space-y-10 md:mx-auto md:my-10">
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-5 px-4 py-8 md:px-10">
       <WorkExperienceComponents />
     </div>
   );

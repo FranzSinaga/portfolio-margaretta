@@ -1,10 +1,11 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-
-import BlurFade from "~/components/magicui/blur-fade";
-import { cn } from "~/lib/utils";
+import { Deal, RiseText } from "~/components/motion";
+import {
+  ImageCardSkeleton,
+  LoadingStatus,
+  cardGrid,
+} from "~/components/skeleton";
 import { useState } from "react";
-import { ProjectDialog } from "./project-dialog";
+import { ProjectDialog, TagList } from "./project-dialog";
 import { CMS_API_BASE_URL } from "~/lib/const";
 import { EttaProject } from "./projects.type";
 import { fetcher } from "~/lib/fetcher";
@@ -33,142 +34,133 @@ export default function Projects() {
 
   const [open, setOpen] = useState<boolean>(false);
   const [data, setData] = useState<EttaProject | null>(null);
+  const loading = isLoading || isValidating;
 
-  if (isLoading || isValidating)
-    return (
-      <div className="flex w-full items-center justify-center py-18">
-        <p>Loading...</p>
-      </div>
-    );
-  if (error || !project)
-    return (
-      <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-xs">
-        <div className="flex items-center gap-x-2">
-          <Info size={18} />
-          <p className="font-mono">Something wrong unexpected</p>
-        </div>
-        <Button variant={"default"} size={"sm"} onClick={() => mutate()}>
-          Reload
-        </Button>
-      </div>
-    );
+  const sectionProps = {
+    loading,
+    openDialog: (e: boolean) => setOpen(e),
+    setData: (data: EttaProject) => setData(data),
+  };
 
+  // The same sections render while loading, so the "Website" heading rises once and stays.
   return (
-    <div className="mx-5 mt-4">
+    <div className="px-4 py-8 md:px-10">
       <ProjectDialog data={data} open={open} setOpen={(e) => setOpen(e)} />
-      <div className="mx-auto max-w-[1200px] space-y-3">
-        <Websites
-          data={project.filter((e) => e.projectType === "Website")}
-          openDialog={(e) => setOpen(e)}
-          setData={(data) => setData(data)}
-        />
-        <Mobile
-          data={project.filter((e) => e.projectType === "Mobile")}
-          openDialog={(e) => setOpen(e)}
-          setData={(data) => setData(data)}
-        />
+      <div className="mx-auto max-w-[1200px]">
+        {!loading && (error || !project) ? (
+          <div className="flex justify-between rounded-sm bg-accent p-2 drop-shadow-xs">
+            <div className="flex items-center gap-x-2">
+              <Info size={18} />
+              <p className="font-mono">Something wrong unexpected</p>
+            </div>
+            <Button variant={"default"} size={"sm"} onClick={() => mutate()}>
+              Reload
+            </Button>
+          </div>
+        ) : (
+          <>
+            <ProjectSection
+              title="Website"
+              showSkeleton
+              data={project?.filter((e) => e.projectType === "Website") ?? []}
+              {...sectionProps}
+            />
+            <ProjectSection
+              title="Aplikasi Mobile"
+              data={project?.filter((e) => e.projectType === "Mobile") ?? []}
+              {...sectionProps}
+            />
+          </>
+        )}
       </div>
     </div>
   );
 }
 
 type SectionProps = {
+  title: string;
   data: EttaProject[];
+  loading: boolean;
+  showSkeleton?: boolean;
   openDialog: (e: boolean) => void;
   setData: (data: EttaProject) => void;
 };
 
-const Websites = ({ data, openDialog, setData }: SectionProps) => {
-  const web = data.filter((e) => e.projectType === "Website");
-  if (web.length > 0)
-    return (
-      <>
-        <h1 className="font-serif text-2xl font-bold">Website</h1>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-          {web.map((e, key) => (
-            <div
-              key={key}
-              onClick={() => {
-                openDialog(true);
-                setData(e);
-              }}
-              className="mb-5 w-full cursor-pointer rounded-lg border bg-[#F8F7F4] shadow-md transition-all duration-300 hover:drop-shadow-xl"
-            >
-              <BlurFade delay={0.25 + key * 0.1} inView>
-                <ProjectCard data={e} />
-              </BlurFade>
-            </div>
-          ))}
-        </div>
-      </>
-    );
-};
-
-const Mobile = ({ data, openDialog, setData }: SectionProps) => {
-  if (data.length > 0)
-    return (
-      <>
-        <h1 className="font-serif text-2xl font-bold">Aplikasi Mobile</h1>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-          {data.map((e, key) => (
-            <div
-              key={key}
-              onClick={() => {
-                openDialog(true);
-                setData(e);
-              }}
-              className="mb-5 w-full cursor-pointer rounded-lg border bg-[#F8F7F4] shadow-md transition-all duration-300 hover:drop-shadow-xl"
-            >
-              <BlurFade delay={0.25 + key * 0.1} inView>
-                <ProjectCard data={e} />
-              </BlurFade>
-            </div>
-          ))}
-        </div>
-      </>
-    );
-};
-
-type CardType = {
-  data: EttaProject;
-  isMobile?: boolean;
-};
-
-const ProjectCard = ({ data, isMobile }: CardType) => {
+const ProjectSection = ({
+  title,
+  data,
+  loading,
+  showSkeleton,
+  openDialog,
+  setData,
+}: SectionProps) => {
+  if (loading ? !showSkeleton : data.length === 0) return null;
   return (
-    // <MagicCard gradientColor="#fff7ed" className="mb-3">
-    <>
-      <div className="gap-x-5 rounded-t-lg px-4 pt-4">
-        <img
-          src={`${CMS_API_BASE_URL}${data.image?.url}`}
-          alt={String(data.image?.alt)}
-          className={cn(
-            "mb-2 rounded-sm object-cover object-top",
-            isMobile ? "" : "aspect-video",
-          )}
-        />
-        <p className="text-lg font-bold">{data.projectName}</p>
-      </div>
-      <div className="space-y-2 px-4 pb-4">
+    <section className="mb-12">
+      <RiseText
+        text={title}
+        className="mb-5 font-serif text-[32px] font-semibold"
+      />
+      {loading ? (
+        <LoadingStatus label="Memuat proyek" className={cardGrid}>
+          {[0, 1, 2].map((i) => (
+            <ImageCardSkeleton key={i} imageClass="aspect-[16/10]" />
+          ))}
+        </LoadingStatus>
+      ) : (
+        <div className={cardGrid}>
+          {data.map((e, key) => (
+            <Deal key={e.id} index={key} className="h-full">
+              <ProjectCard
+                data={e}
+                onOpen={() => {
+                  setData(e);
+                  openDialog(true);
+                }}
+              />
+            </Deal>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
+
+const ProjectCard = ({
+  data,
+  onOpen,
+}: {
+  data: EttaProject;
+  onOpen: () => void;
+}) => {
+  return (
+    <article className="relative flex h-full flex-col overflow-hidden rounded-[18px] border-[1.5px] border-ink bg-white">
+      <img
+        src={`${CMS_API_BASE_URL}${data.image?.url}`}
+        alt={String(data.image?.alt)}
+        className="aspect-[16/10] w-full border-b-[1.5px] border-ink bg-[#f1eee9] object-cover object-top"
+      />
+      <div className="flex flex-1 flex-col gap-2.5 px-[22px] pt-5 pb-[22px]">
+        <h3 className="font-serif text-xl leading-tight font-semibold">
+          {data.projectName}
+        </h3>
         <p className="text-sm">
           <span className="font-bold">Role:</span> {data.role}
         </p>
-        <div className="flex flex-wrap gap-x-2 gap-y-1">
-          {data.tags &&
-            data.tags.map((e, key) => (
-              <span
-                key={key}
-                className="flex items-center rounded-full border border-gray-700 bg-blue-300 px-2 py-0.5 text-xs shadow-xs"
-              >
-                {e}
-              </span>
-            ))}
-        </div>
+        <TagList tags={data.tags} />
+        <p className="text-[15px] leading-relaxed text-stone-700">
+          {data.description}
+        </p>
+        {/* The button's ::after covers the whole card, so the card stays clickable. */}
+        <button
+          type="button"
+          onClick={onOpen}
+          className="mt-auto inline-flex min-h-10 items-center self-start rounded-full border-[1.5px] border-ink px-[18px] font-serif text-[15px] font-medium text-ink after:absolute after:inset-0 hover:bg-peach"
+        >
+          Lihat detail
+          <span className="sr-only"> {data.projectName}</span>
+        </button>
       </div>
-      <div className="space-y-2 px-4 pb-4">
-        <p className="text-sm leading-tight">{data.description}</p>
-      </div>
-    </>
-    // </MagicCard>
+    </article>
   );
 };

@@ -1,22 +1,31 @@
 import { MicroBlog1, MicroBlog2, MicroBlog3 } from "~/components/micro-blog";
-import seemore from "~/assets/blog-3/1.png";
 import { FaMedium } from "react-icons/fa";
-import { Mail, MoveRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { LuLinkedin } from "react-icons/lu";
 import type { MetaFunction } from "react-router";
+import { Deal, RiseText } from "~/components/motion";
+
+const videos = [
+  { id: "A2YtGaIVw00", si: "DY2rqwhg6yf_VBAi" },
+  { id: "ZS3cvS_kXAw", si: "HERLsyiuWL3R4KjY" },
+  { id: "4K32cRd7EFE", si: "8msiAMLtG2-IkVkP" },
+];
 
 const socials = [
   {
+    name: "LinkedIn",
     href: "https://www.linkedin.com/in/margaretta-r-v-simanjuntak-18261115b/",
-    icon: <LuLinkedin size={50} className="text-white" />,
+    icon: <LuLinkedin size={20} aria-hidden="true" />,
   },
   {
+    name: "Email",
     href: "mailto:margaretharuth5@gmail.com",
-    icon: <Mail size={50} className="text-white" />,
+    icon: <Mail size={20} aria-hidden="true" />,
   },
   {
+    name: "Medium",
     href: "https://medium.com/@margaretharuth5",
-    icon: <FaMedium size={50} className="text-white" />,
+    icon: <FaMedium size={20} aria-hidden="true" />,
   },
 ];
 
@@ -24,110 +33,91 @@ export const meta: MetaFunction = () => {
   return [{ title: "Margaretta | Social Media" }];
 };
 
+const heading = "mb-4 font-serif text-[28px] font-semibold";
+const grid = "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4";
+const frame = "overflow-hidden rounded-[14px] border-[1.5px] border-ink";
+const moreTile =
+  "flex flex-col items-center justify-center gap-1 rounded-[14px] border-2 border-dashed border-ink font-serif text-lg font-semibold text-ink hover:bg-peach";
+
 export default function Socials() {
   return (
-    <div className="space-y-3 md:mx-5">
-      <div className="mt-5 space-y-3">
-        <p className="font-serif text-2xl font-semibold">Youtube</p>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <iframe
-              width="100%"
-              height="280"
-              src="https://www.youtube.com/embed/A2YtGaIVw00?si=DY2rqwhg6yf_VBAi"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
-          </div>
-          <div>
-            <iframe
-              width="100%"
-              height="280"
-              src="https://www.youtube.com/embed/ZS3cvS_kXAw?si=HERLsyiuWL3R4KjY"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
-          </div>
-          <div>
-            <iframe
-              width="100%"
-              height="280"
-              src="https://www.youtube.com/embed/4K32cRd7EFE?si=8msiAMLtG2-IkVkP"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
-          </div>
-          <div className="h-[280] items-center justify-center rounded-lg border-gray-600 md:flex md:border-2 md:border-dashed md:bg-gray-200">
+    <div className="mx-auto max-w-[1200px] px-4 py-8 md:px-10">
+      <section>
+        <RiseText text="Youtube" className={heading} />
+        <div className={grid}>
+          {videos.map((v, i) => (
+            <Deal key={v.id} index={i} className={frame}>
+              <iframe
+                className="block aspect-video w-full"
+                src={`https://www.youtube.com/embed/${v.id}?si=${v.si}`}
+                title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              ></iframe>
+            </Deal>
+          ))}
+          <Deal index={3} className="grid">
             <a
               href="https://www.youtube.com/@margarettaruth6004"
               target="_blank"
-              className="flex gap-x-4 rounded-full border-2 border-white bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-2 px-12 font-semibold text-white hover:bg-purple-800"
               rel="noreferrer"
+              className={`${moreTile} min-h-[120px]`}
             >
-              Lainnya <MoveRight />
+              Lihat channel
             </a>
-          </div>
-          {/* <a
-            href="https://www.youtube.com/@margarettaruth6004"
-            target="_blank"
-            className="to-purple-6000 flex gap-x-4 rounded-full border-2 border-white bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-2 px-12 font-semibold text-white hover:bg-purple-800 md:hidden"
-            rel="noreferrer"
-          >
-            See More <MoveRight />
-          </a> */}
+          </Deal>
         </div>
-      </div>
+      </section>
 
-      <div className="space-y-3">
-        <p className="font-serif text-2xl font-semibold">Instagram</p>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <MicroBlog1 />
-          <MicroBlog2 />
-          <MicroBlog3 />
-
-          <div className="relative">
-            <img src={seemore} alt="see more" className="rounded-lg blur-xs" />
-            <div
-              className="absolute top-[50%] left-[50%] items-center justify-center"
-              style={{ transform: "translate(-50%, -50%)" }}
+      <section className="mt-10">
+        <RiseText text="Instagram" className={heading} />
+        <div className={grid}>
+          <Deal index={0} className={frame}>
+            <MicroBlog1 />
+          </Deal>
+          <Deal index={1} className={frame}>
+            <MicroBlog2 />
+          </Deal>
+          <Deal index={2} className={frame}>
+            <MicroBlog3 />
+          </Deal>
+          <Deal index={3} className="grid">
+            <a
+              href="https://www.instagram.com/jaditaubareng/"
+              target="_blank"
+              rel="noreferrer"
+              className={`${moreTile} aspect-square`}
             >
-              <a
-                href="https://www.instagram.com/jaditaubareng/"
-                target="_blank"
-                className="flex gap-x-4 rounded-full border-2 border-white bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-2 px-12 text-sm font-semibold whitespace-nowrap text-white hover:bg-purple-800"
-                rel="noreferrer"
-              >
-                Lainnya <MoveRight />
-              </a>
-            </div>
-          </div>
+              Lihat semua
+              <span className="font-sans text-sm font-medium text-stone-600">
+                @jaditaubareng
+              </span>
+            </a>
+          </Deal>
         </div>
+      </section>
 
-        <div className="space-y-3">
-          <p className="font-serif text-2xl font-semibold">Others</p>
-          <div className="flex gap-x-3">
-            {socials.map((e, key) => (
-              <div
-                key={key}
-                className="flex items-center justify-center rounded-lg bg-linear-to-r/srgb from-fuchsia-600 to-purple-600 p-3"
-              >
-                <a href={e.href} target="_blank" rel="noreferrer">
+      <section className="mt-10">
+        <RiseText text="Lainnya" className={heading} />
+        <ul className="flex flex-wrap gap-3">
+          {socials.map((e, i) => (
+            <li key={e.name}>
+              <Deal index={i}>
+                <a
+                  href={e.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-ink px-[22px] text-base font-semibold text-white hover:bg-brand-deep"
+                >
                   {e.icon}
+                  {e.name}
                 </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+              </Deal>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

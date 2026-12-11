@@ -8,9 +8,28 @@
 /* Keep Tailwind v3's sans stack (v4.3 switched the default to -apple-system, ...)
    and v3 colors. */
 @theme {
+  /* Plus Jakarta Sans for text, Fraunces for headings and the menu (`font-serif`).
+     Both are loaded from Google Fonts in app/root.tsx. */
   --font-sans:
-    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif:
+    "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+
+  /* Redesign palette: black ink lines on paper, one rose accent. */
+  --color-ink: #1c1917;
+  --color-paper: #f8f7f4;
+  --color-brand: #be3455;
+  --color-brand-deep: #8f2140;
+  --color-blush: #ffe4e6;
+  --color-peach: #ffedd5;
+  --color-amber-700: #b45309;
+  --color-green-600: #16a34a;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
 
   /* Tailwind v3 values for the palette colors this site uses, so the v4 upgrade
      doesn't shift colors. Delete this block to adopt the v4 (OKLCH) palette. */
@@ -33,6 +52,7 @@
   --color-orange-300: #fdba74;
   --color-orange-400: #fb923c;
   --color-orange-500: #f97316;
+  --color-orange-800: #9a3412;
   --color-pink-500: #ec4899;
   --color-purple-600: #9333ea;
   --color-purple-700: #7e22ce;
@@ -53,6 +73,41 @@
   --color-slate-900: #0f172a;
   --color-slate-950: #020617;
   --color-stone-200: #e7e5e4;
+
+  /* Own names: `animate-pulse` is taken by the pulsating button's box-shadow pulse below. */
+  --animate-skeleton: skeleton 1.6s ease-in-out infinite;
+  --animate-caret: caret 1s step-end infinite;
+
+  @keyframes skeleton {
+    50% {
+      opacity: 0.5;
+    }
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* The intro is a sheet of ruled paper: faint lines every 40px, the deco-icon tone. */
+.intro-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 39px,
+    #ebe5dc 39px 40px
+  );
+}
+
+/* The intro is removed by JavaScript; if that never runs, this uncovers the page. */
+.intro-failsafe {
+  animation: intro-failsafe 0.3s 5s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 @theme inline {
@@ -188,6 +243,10 @@
   }
   a {
     @apply cursor-pointer text-sm;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
   }
 }
 
